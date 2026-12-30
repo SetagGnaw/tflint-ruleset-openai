@@ -1,6 +1,6 @@
-# Builds this repository with Google Cloud Build. A push to `main` runs the
-# checks, and a version tag publishes a signed release. Machines run only while
-# a build runs.
+# Builds this repository with Google Cloud Build. Pull requests and pushes to
+# `main` run the checks, and a version tag publishes a signed release. Machines
+# run only while a build runs.
 #
 # The Google Cloud project is shared with tflint-ruleset-anthropic, whose
 # Terraform sets up the budget alert. Names here start with `openai-`, so that
@@ -90,16 +90,39 @@ resource "google_secret_manager_secret_iam_member" "release" {
 }
 
 resource "google_cloudbuild_trigger" "ci" {
-  name            = "openai-ci"
-  description     = "Checks each push to main"
-  location        = var.region
-  service_account = google_service_account.build["ci"].id
-  filename        = ".cloudbuild/ci.yaml"
+  name               = "openai-ci"
+  description        = "Checks each push to main"
+  location           = var.region
+  service_account    = google_service_account.build["ci"].id
+  filename           = ".cloudbuild/ci.yaml"
+  include_build_logs = "INCLUDE_BUILD_LOGS_WITH_STATUS"
 
   repository_event_config {
     repository = google_cloudbuildv2_repository.ruleset.id
     push {
       branch = "^main$"
+    }
+  }
+
+  depends_on = [google_project_iam_member.logs]
+}
+
+# A pull request can change the build steps, so a maintainer must comment
+# `/gcbrun` to check one from someone else. The build's account cannot read the
+# secrets.
+resource "google_cloudbuild_trigger" "pull_request" {
+  name               = "openai-pull-request"
+  description        = "Checks each pull request"
+  location           = var.region
+  service_account    = google_service_account.build["ci"].id
+  filename           = ".cloudbuild/ci.yaml"
+  include_build_logs = "INCLUDE_BUILD_LOGS_WITH_STATUS"
+
+  repository_event_config {
+    repository = google_cloudbuildv2_repository.ruleset.id
+    pull_request {
+      branch          = "^main$"
+      comment_control = "COMMENTS_ENABLED_FOR_EXTERNAL_CONTRIBUTORS_ONLY"
     }
   }
 
