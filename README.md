@@ -26,12 +26,47 @@ plugin "openai" {
   enabled = true
   version = "0.1.0"
   source  = "github.com/SetagGnaw/tflint-ruleset-openai"
+
+  signing_key = <<-KEY
+-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+mQINBGs1j2UBEAC54hy+kN+HhoE90hEXfEXxohBVoFzjvJU33bMLEw3eo5zfInC1
+lGCvd1HLpG1X4rDv7CqqqEggBwSE05XYblMgMyV7SLJ+WFbXh393IhjDC3pVnpeS
+ivCn3VbU800RLIcNdw9uasuYwLM9N11fq+Egy0oBwFEDyKzflD3HS5bIjKi4PTgl
+93UjZxPDT10lAPvGGN78bZ7kTn8xpc1YtQvzfmv4yLI24Jw7NgQkVvLb82WkCF9E
+xbu1IMg3DYNRnObcKipgLb+y9GQmIBTD0WqThQ0CyNoTqglf2xE6BNdXNMI/A3a/
+gkloVyfF+Ul4NyI4Q7Sdh2eocmja2CxGDGC84J8JdYIRNSgrtw9XewMmrX3DfaMZ
+3MIqMkfBwRPg0/MtRwgkxozlP41JlHpS1nAlShqs7R2L8DUAH+/q4U6/zOpjA+Eh
+ahvzlP2TxwTWMKZNAlSaWbYolk59h40khDdK3R4+4U3LpYmFm0IW/GHuGcLEwg4R
+zTNQ4TdlYeNtgkHfphBvmf5WaictdGeufJpVHG6lgq/yAi3/dOtGfc28P7mWvHpK
+0wc3a1llvdQRksSXabkCoEJ7DTY0B4EZZyHIHVM+GQO38+WtuK9AIYDLa4oVwMyV
+zDXf+ytZN9bmkgfg+km9vJZx6ktAq8DM8F2rK/B6Oua9L9YvNbk3TIAkwwARAQAB
+tB50ZmxpbnQtcnVsZXNldC1vcGVuYWkgcmVsZWFzZXOJAlEEEwEIADsWIQRYmThB
+nnogL+WiARaOpSMu/oiRFwUCazWPZQIbAwULCQgHAgIiAgYVCgkICwIEFgIDAQIe
+BwIXgAAKCRCOpSMu/oiRF5r/EACBHPQK6NSoWjkNbsLadIcAZhBjIMwH9vyzTjcE
+4H40SNhZRM7aJmpXMLULzrOmMCKCsP3qWwDD/TauqhjNQ0+63AUpFUgCRrzg6WoA
+FkGukFbvtbnruncS4gzb2d3CvmcaGJpOVDtCeBsdwvseB+xujK/aPbP6IbLB+SZq
+n7kabEx0E4R1JiTi5WBQz8ocBykhPZqvBtUg3jhYlyjrOdPdLyvYoo5KNPXXWSVU
+oaYoTl900JsdkyyGS4oeb5AsTDDex8g6Ua5K1SrumvJVJYe7UxstjX7jqU0oKI6j
+Tp3bRJMMNsXC0h/Mgz7Pxjuk9/6SzDnQhPxBxuVp+d4/GrxjNgWA5crLJXjsoqfo
+BB0vT9bQOLBfcrWRLf9I1S9WQjfZfbHJtvWE/zuTxNKx6psceqvLuPzqEG6cRmvC
+piYsTu0f7VtcC+8a05MaosS3A2qlXflwbiiJjYQAOX/Wfk7txzagCVbrPs32tO7S
+6enfT3VnFuolUEmrefynMQJfD7xVsZP0aWpwSGi0MZ7Zmm0LJOoWMLOOHaDqYCHl
+tfwObLm7zEJESiXwZGW+Ok7BGQtTcPL3HQcwfLq5YHAhlMG0B8HrKCqYiz/zOOsJ
+6JskioQ0HOu1EsHSQsrNVWxRl2gP5RwTsVEfBd84UjxOx1gnzX5x6rU0Nxbys2dA
+v4VopA==
+=MmNm
+-----END PGP PUBLIC KEY BLOCK-----
+  KEY
 }
 ```
 
 Use the latest version from the
 [releases page](https://github.com/SetagGnaw/tflint-ruleset-openai/releases).
 If there is no release yet, [build from source](#building-from-source).
+
+With `signing_key`, TFLint checks that the release was signed with
+[this project's key](docs/signing-key.asc).
 
 ## Rules
 

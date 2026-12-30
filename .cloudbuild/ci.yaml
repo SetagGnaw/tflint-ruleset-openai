@@ -1,0 +1,71 @@
+# Runs the Linux checks on each push to `main`. GitHub Actions runs the same
+# checks on pull requests, and the macOS and Windows tests.
+
+timeout: 1200s
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+  # /builder/home is shared between steps, so each module is downloaded once.
+  env: [GOMODCACHE=/builder/home/go/pkg/mod]
+
+steps:
+  - id: modules
+    name: golang:1.26
+    script: |
+      #!/usr/bin/env bash
+      set -euo pipefail
+      go mod tidy -diff
+      go mod download
+
+  - id: test
+    name: golang:1.26
+    waitFor: [modules]
+    args: [go, test, ./...]
+
+  - id: lint
+    name: golangci/golangci-lint:v2.16.0
+    waitFor: [modules]
+    args: [golangci-lint, run]
+
+  - id: release-config
+    name: goreleaser/goreleaser:v2.20.7
+    waitFor: ["-"]
+    args: [check]
+
+  # The oldest version that the README supports, and the latest.
+  - id: tflint-oldest
+    name: ghcr.io/terraform-linters/tflint:v0.46.0
+    waitFor: ["-"]
+    entrypoint: sh
+    args:
+      - -c
+      - mkdir -p /builder/home/oldest && cp "$(which tflint)" /builder/home/oldest/
+
+  - id: tflint-latest
+    name: ghcr.io/terraform-linters/tflint:latest
+    waitFor: ["-"]
+    entrypoint: sh
+    args:
+      - -c
+      - mkdir -p /builder/home/latest && cp "$(which tflint)" /builder/home/latest/
+
+  - id: e2e-oldest
+    name: golang:1.26
+    waitFor: [modules, tflint-oldest]
+    script: |
+      #!/usr/bin/env bash
+      set -euo pipefail
+      export PATH="/builder/home/oldest:$PATH"
+      tflint --version
+      make e2e
+
+  # The latest Go too, because newer versions can break older dependencies.
+  - id: e2e-latest
+    name: golang:1
+    waitFor: [modules, tflint-latest]
+    script: |
+      #!/usr/bin/env bash
+      set -euo pipefail
+      export PATH="/builder/home/latest:$PATH"
+      tflint --version
+      make e2e

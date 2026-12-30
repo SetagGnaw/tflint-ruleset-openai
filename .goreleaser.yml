@@ -1,5 +1,7 @@
 version: 2
 
+project_name: tflint-ruleset-openai
+
 env:
   - CGO_ENABLED=0
 
@@ -29,5 +31,22 @@ archives:
 checksum:
   name_template: checksums.txt
 
+# `tflint --init` checks this signature when the user sets `signing_key`.
+signs:
+  - artifacts: checksum
+    args:
+      - --batch
+      - --local-user
+      - "{{ .Env.GPG_FINGERPRINT }}"
+      - --output
+      - ${signature}
+      - --detach-sign
+      - ${artifact}
+
 changelog:
   use: github-native
+
+release:
+  github:
+    owner: SetagGnaw
+    name: tflint-ruleset-openai

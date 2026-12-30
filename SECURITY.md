@@ -24,10 +24,15 @@ release of the latest version. Older versions do not get fixes.
 
 ## Verify a release
 
-Each release has a GitHub attestation for `checksums.txt`. To check it, download
-the file and run:
+`checksums.txt` in each release is signed with
+[this project's key](docs/signing-key.asc). TFLint checks the signature when you
+set `signing_key`, as the [README](README.md#installation) shows.
+
+To check it yourself, download `checksums.txt` and `checksums.txt.sig`, then run:
 
 ```sh
-gh attestation verify checksums.txt \
-  --repo SetagGnaw/tflint-ruleset-openai
+gpg --import docs/signing-key.asc
+gpg --verify checksums.txt.sig checksums.txt
 ```
+
+The key's fingerprint is `589938419E7A202FE5A201168EA5232EFE889117`.

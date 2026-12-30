@@ -1,0 +1,43 @@
+# Publishes a signed GitHub release when a tag such as `v1.2.3` is pushed.
+
+timeout: 1800s
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+  env: [GOMODCACHE=/builder/home/go/pkg/mod]
+
+availableSecrets:
+  secretManager:
+    - versionName: projects/$PROJECT_ID/secrets/openai-github-release-token/versions/latest
+      env: GITHUB_TOKEN
+    - versionName: projects/$PROJECT_ID/secrets/openai-release-signing-key/versions/latest
+      env: SIGNING_KEY
+
+# The image is pinned, because the last step can read the secrets. The tests use
+# the same image, so that they run with the Go version that builds the release.
+steps:
+  - id: test
+    name: goreleaser/goreleaser:v2.20.7@sha256:c489b310547c51db587a9dee3650d5129b5a63ba10c11d61b96ec30e7d1b96e6
+    entrypoint: go
+    args: [test, ./...]
+
+  - id: release
+    name: goreleaser/goreleaser:v2.20.7@sha256:c489b310547c51db587a9dee3650d5129b5a63ba10c11d61b96ec30e7d1b96e6
+    secretEnv: [GITHUB_TOKEN, SIGNING_KEY]
+    script: |
+      #!/usr/bin/env bash
+      set -euo pipefail
+
+      GNUPGHOME="$(mktemp -d)"
+      export GNUPGHOME
+      gpg --batch --quiet --import <<<"$SIGNING_KEY"
+      GPG_FINGERPRINT="$(gpg --batch --with-colons --list-secret-keys |
+        awk -F: '$1 == "fpr" { print $10; exit }')"
+      export GPG_FINGERPRINT
+      unset SIGNING_KEY
+
+      # Cloud Build makes a shallow clone. GoReleaser needs the earlier tags.
+      if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+        git fetch --quiet --unshallow --tags
+      fi
+      goreleaser release --clean
