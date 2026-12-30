@@ -1,6 +1,6 @@
 # TFLint Ruleset for OpenAI
 
-[![CI](https://github.com/SetagGnaw/tflint-ruleset-openai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SetagGnaw/tflint-ruleset-openai/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/check-runs/SetagGnaw/tflint-ruleset-openai/main?nameFilter=openai-ci%20%28tflint-ruleset-ci-261230%29&label=CI)](https://github.com/SetagGnaw/tflint-ruleset-openai/commits/main)
 [![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-blue.svg)](LICENSE)
 
 A [TFLint](https://github.com/terraform-linters/tflint) plugin for the

@@ -72,7 +72,9 @@ The unit test runner cannot evaluate a reference to a resource, such as
 ## Open a pull request
 
 - Keep each pull request to one change, and add tests for it.
-- Run `make test`, `make e2e`, and `make lint` first. CI runs them too.
+- Run `make test`, `make e2e`, and `make lint` first. Google Cloud Build runs them
+  too, on Linux. If you are not a maintainer, one must first comment `/gcbrun` on
+  your pull request to start the checks.
 - Use fake values in examples and tests. Never commit a real credential.
 
 By contributing, you agree to license your work under the

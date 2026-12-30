@@ -1,7 +1,6 @@
-# Runs the Linux checks on each push to `main`. GitHub Actions runs the same
-# checks on pull requests, and the macOS and Windows tests.
+# Checks each pull request and each push to `main`.
 
-timeout: 1200s
+timeout: 1800s
 
 options:
   logging: CLOUD_LOGGING_ONLY
@@ -21,6 +20,19 @@ steps:
     name: golang:1.26
     waitFor: [modules]
     args: [go, test, ./...]
+
+  # Cloud Build has only Linux machines, so compile the code and tests for the
+  # other systems without running them.
+  - id: other-systems
+    name: golang:1.26
+    waitFor: [modules]
+    script: |
+      #!/usr/bin/env bash
+      set -euo pipefail
+      for os in darwin windows; do
+        echo "$os"
+        GOOS="$os" go vet -tags e2e ./...
+      done
 
   - id: lint
     name: golangci/golangci-lint:v2.16.0
