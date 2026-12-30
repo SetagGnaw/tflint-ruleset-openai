@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/SetagGnaw/tflint-ruleset-openai/security/advisories/new
+    about: Report it privately. Do not open a public issue.
+  - name: Problem with the OpenAI provider
+    url: https://github.com/openai/terraform-provider-openai/issues
+    about: This repository covers only the lint rules.

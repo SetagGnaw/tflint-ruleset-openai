@@ -1,0 +1,20 @@
+{
+  "provider": {
+    "openai": {
+      "admin_api_key": "example-key"
+    }
+  },
+  "resource": {
+    "openai_tenant_workload_identity_federation_rule": {
+      "example": {
+        "workload_identity_provider_id": "idp_example",
+        "api_organization_target": {
+          "organization_id": "org-example",
+          "project_id": "proj_example",
+          "service_account_id": "user-example",
+          "attribute_matchers": {}
+        }
+      }
+    }
+  }
+}

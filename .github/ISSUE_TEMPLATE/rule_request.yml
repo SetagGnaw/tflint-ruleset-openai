@@ -1,0 +1,36 @@
+name: Rule request
+description: Suggest a new rule
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What should the rule catch?
+      description: Say what goes wrong, and when you find out today (plan, apply, or later).
+    validations:
+      required: true
+  - type: textarea
+    id: bad
+    attributes:
+      label: Configuration that the rule should report
+      render: hcl
+    validations:
+      required: true
+  - type: textarea
+    id: good
+    attributes:
+      label: Configuration that the rule should accept
+      render: hcl
+  - type: input
+    id: source
+    attributes:
+      label: Documentation
+      description: A link that shows why the configuration is wrong.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: "`terraform validate` does not catch this"
+          required: true
+        - label: I would like to write this rule

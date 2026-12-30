@@ -1,0 +1,33 @@
+version: 2
+
+env:
+  - CGO_ENABLED=0
+
+builds:
+  - ldflags:
+      - -s -w -X main.version={{ .Version }}
+    flags:
+      - -trimpath
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_386
+      - linux_amd64
+      - linux_arm
+      - linux_arm64
+      - windows_386
+      - windows_amd64
+
+# TFLint requires these file names. See
+# https://github.com/terraform-linters/tflint/blob/master/docs/developer-guide/plugins.md
+archives:
+  - formats: [zip]
+    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - none*
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  use: github-native

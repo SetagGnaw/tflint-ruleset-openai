@@ -1,0 +1,13 @@
+/dist/
+/tflint-ruleset-openai
+/tflint-ruleset-openai.exe
+.terraform/
+.DS_Store
+
+.vscode/
+.local/
+
+# Terraform state and variables
+*.tfstate
+*.tfstate.*
+*.tfvars

@@ -1,0 +1,33 @@
+name: Bug report
+description: A rule reports something wrong, misses something, or crashes
+labels: [bug]
+body:
+  - type: textarea
+    id: config
+    attributes:
+      label: Terraform configuration
+      description: The smallest configuration that shows the problem. Remove any real credentials.
+      render: hcl
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Include the output of `tflint`.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: The output of `tflint --version`, and the version of the OpenAI provider.
+      render: text
+    validations:
+      required: true

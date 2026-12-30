@@ -1,0 +1,17 @@
+version: "2"
+
+run:
+  build-tags:
+    - e2e
+
+linters:
+  enable:
+    - errorlint
+    - misspell
+    - revive
+    - unconvert
+    - unparam
+
+formatters:
+  enable:
+    - gofmt
